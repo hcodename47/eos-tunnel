@@ -30,20 +30,12 @@ The build places `tunnel.exe` and its EOS DLL in `build/Release`. The self-test 
 
 1. In the Epic Developer Portal, create or select a product, sandbox and deployment. Create a client with a policy that allows Peer-to-Peer with a user required. The tunnel uses EOS Connect Device ID, so players use no Epic account sign-in screen.
 2. On each PC, run `Copy-Item .\tunnel.example.ini .\tunnel.ini` and fill in `product_id`, `sandbox_id`, `deployment_id`, `client_id`, `client_secret` and the same randomly generated `join_key`. Use a long key, such as 32 random characters. Match the service and game ports on both PCs. Config is read at runtime. Use `--config` with a path or put `tunnel.ini` next to the executable.
-3. On the host PC, start the application on the configured loopback ports and run:
+3. Start the application on the host PC's configured loopback ports, then open `start-host.cmd`. Copy the `host_id` printed by the host into the joining PC's config.
+4. On the joining PC, open `start-client.cmd`. Wait for `ready`, then point the client application at `127.0.0.1:<port>`. When a game service returns an address for a separate game server, configure it to advertise loopback and the matching forwarded UDP port. Keep the tunnel running during use.
 
-   ```powershell
-   .\build\Release\tunnel.exe host --config .\tunnel.ini
-   ```
+Place `tunnel.ini` beside the launchers. They find `tunnel.exe` beside themselves or in `build/Release`, where CMake puts it. Keep the EOS DLL beside the executable.
 
-   Copy the `host_id` printed by the host into the joining PC's config.
-4. On the joining PC, run:
-
-   ```powershell
-   .\build\Release\tunnel.exe join --config .\tunnel.ini
-   ```
-
-   Wait for `ready`, then point the client application at `127.0.0.1:<port>`. When a game service returns an address for a separate game server, configure it to advertise loopback and the matching forwarded UDP port. Keep the tunnel running during use.
+On Linux, use `./start-host.sh` or `./start-client.sh`. The current Windows build needs Wine. Copy the Windows executable and its EOS DLL from a Windows build and use the same local config setup. The scripts can also launch an executable named `tunnel` beside them if you supply a native build. This repository currently builds for Windows only. Live EOS operation under Wine has yet to be verified.
 
 | Setting | Purpose |
 | --- | --- |
