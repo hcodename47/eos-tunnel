@@ -1,0 +1,21 @@
+# Runtime settings and credentials
+*.ini
+!/tunnel.example.ini
+.env
+.env.*
+/local/
+
+# Local dependencies and build output
+/build*/
+/out/
+/.vs/
+/sdk/
+/EOSSDK/
+CMakeUserPresets.json
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.log
+*.zip
