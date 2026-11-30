@@ -1,4 +1,4 @@
-// seeded-tunnel: local TCP and UDP forwarding over EOS peer-to-peer.
+// tunnel: local TCP and UDP forwarding over EOS peer-to-peer.
 // Sign in with a device ID, connect `join` to `host` with the join key, then forward UDP and TCP between them
 // (Forward.h). A ping tracks the connection. One thread: every EOS callback
 // runs inside EOS_Platform_Tick.
@@ -421,7 +421,7 @@ namespace
         Credentials.Type = EOS_EExternalCredentialType::EOS_ECT_DEVICEID_ACCESS_TOKEN;
         EOS_Connect_UserLoginInfo Info = {};
         Info.ApiVersion = EOS_CONNECT_USERLOGININFO_API_LATEST;
-        Info.DisplayName = "SeededTunnel";
+        Info.DisplayName = "Tunnel";
         EOS_Connect_LoginOptions Options = {};
         Options.ApiVersion = EOS_CONNECT_LOGIN_API_LATEST;
         Options.Credentials = &Credentials;
@@ -538,7 +538,7 @@ namespace
 
         EOS_InitializeOptions Init = {};
         Init.ApiVersion = EOS_INITIALIZE_API_LATEST;
-        Init.ProductName = "SeededTunnel";
+        Init.ProductName = "Tunnel";
         Init.ProductVersion = "0.1";
         EOS_EResult Result = EOS_Initialize(&Init);
         if(Result != EOS_EResult::EOS_Success)
@@ -587,7 +587,7 @@ namespace
         }
 
         T.Socket.ApiVersion = EOS_P2P_SOCKETID_API_LATEST;
-        std::snprintf(T.Socket.SocketName, sizeof(T.Socket.SocketName), "%s", "SeededTunnel");
+        std::snprintf(T.Socket.SocketName, sizeof(T.Socket.SocketName), "%s", "Tunnel");
 
         EOS_Connect_AddNotifyAuthExpirationOptions Expiration = {};
         Expiration.ApiVersion = EOS_CONNECT_ADDNOTIFYAUTHEXPIRATION_API_LATEST;
@@ -667,7 +667,7 @@ namespace
 
     int Usage()
     {
-        std::printf("seeded-tunnel host | join | selftest\n"
+        std::printf("tunnel host | join | selftest\n"
                     "  --config <file>   settings file (default: tunnel.ini beside the program)\n"
                     "  --pings <n>       join: exit 0 after n answered pings, 4 if they do not arrive\n");
         return 2;

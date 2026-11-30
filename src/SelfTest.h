@@ -1,4 +1,4 @@
-// `seeded-tunnel selftest`: the settings and message bytes, then the forwarding with a stand-in link between a join
+// `tunnel selftest`: the settings and message bytes, then the forwarding with a stand-in link between a join
 // side and a host side on this PC. Everything stays on 127.0.0.1; EOS is not touched.
 #pragma once
 

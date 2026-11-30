@@ -1,5 +1,5 @@
 // Tunnel settings and wire messages.
-// No sockets and no EOS, so `seeded-tunnel selftest` covers them.
+// No sockets and no EOS, so `tunnel selftest` covers them.
 #pragma once
 
 #include <cstdint>
